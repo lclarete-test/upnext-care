@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-07T00:54:46.984Z",
+  "updated_at": "2026-12-07T09:13:20.439Z",
   "timezone": "America/New_York",
   "window": "Last 30 days plus today",
   "source": "PostHog aggregate endpoints",
   "privacy": "Aggregate counts only; no person-level fields.",
   "refresh_minutes": 15,
   "totals": {
-    "pageviews": 208,
-    "daily_visitors": 70,
+    "pageviews": 207,
+    "daily_visitors": 69,
     "article_clicks": 1,
     "program_views": 6,
     "signup_opens": 2,
@@ -19,19 +19,6 @@
     "lessons_completed": 0
   },
   "daily": [
-    {
-      "date": "2026-11-06",
-      "pageviews": 2,
-      "daily_visitors": 2,
-      "article_clicks": 0,
-      "program_views": 0,
-      "signup_opens": 0,
-      "accounts_created": 0,
-      "logins": 0,
-      "learning_sessions": 0,
-      "lessons_started": 0,
-      "lessons_completed": 0
-    },
     {
       "date": "2026-11-07",
       "pageviews": 2,
@@ -411,6 +398,19 @@
     },
     {
       "date": "2026-12-06",
+      "pageviews": 1,
+      "daily_visitors": 1,
+      "article_clicks": 0,
+      "program_views": 0,
+      "signup_opens": 0,
+      "accounts_created": 0,
+      "logins": 0,
+      "learning_sessions": 0,
+      "lessons_started": 0,
+      "lessons_completed": 0
+    },
+    {
+      "date": "2026-12-07",
       "pageviews": 0,
       "daily_visitors": 0,
       "article_clicks": 0,
@@ -426,12 +426,8 @@
   "devices": [
     {
       "device": "Desktop",
-      "pageviews": 174,
+      "pageviews": 173,
       "daily": [
-        {
-          "date": "2026-11-06",
-          "pageviews": 2
-        },
         {
           "date": "2026-11-07",
           "pageviews": 2
@@ -550,6 +546,10 @@
         },
         {
           "date": "2026-12-06",
+          "pageviews": 1
+        },
+        {
+          "date": "2026-12-07",
           "pageviews": 0
         }
       ]
@@ -558,10 +558,6 @@
       "device": "Mobile",
       "pageviews": 34,
       "daily": [
-        {
-          "date": "2026-11-06",
-          "pageviews": 0
-        },
         {
           "date": "2026-11-07",
           "pageviews": 0
@@ -680,6 +676,10 @@
         },
         {
           "date": "2026-12-06",
+          "pageviews": 0
+        },
+        {
+          "date": "2026-12-07",
           "pageviews": 0
         }
       ]
