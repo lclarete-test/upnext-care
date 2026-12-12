@@ -1,4 +1,5 @@
 import { requireParticipant, getAllModuleStates, getCheckins, addCheckin, logout } from './dpp-firebase.js';
+import { mountHealthSyncPanel } from './health-sync-panel.js';
 
 const track = (event, parameters = {}) => window.gtag?.('event', event, parameters);
 const activeLanguage = window.DPPLanguage?.language || 'pt';
@@ -71,6 +72,7 @@ checkinPanel.insertBefore(history, trackingFields);
 const entryTitle = document.createElement('h3');
 entryTitle.className = 'entry-title';
 entryTitle.textContent = { en: 'Add a record', es: 'Agregar un registro', pt: 'Adicionar registro' }[activeLanguage];
+mountHealthSyncPanel(user, activeLanguage);
 trackingFields.before(entryTitle);
 let activeMetric = 'steps';
 const dateKey = value => value?.slice?.(0, 10) || '';
