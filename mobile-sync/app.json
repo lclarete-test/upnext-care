@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "UpNext Care Sync",
+    "slug": "upnext-care-sync",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "ios": {
+      "bundleIdentifier": "com.upnextcare.sync",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "com.upnextcare.sync",
+      "permissions": [
+        "android.permission.health.READ_STEPS",
+        "android.permission.health.READ_WEIGHT"
+      ]
+    },
+    "plugins": [
+      [
+        "@kingstinct/react-native-healthkit",
+        {
+          "NSHealthShareUsageDescription": "Read your steps and weight to show your progress in UpNext Care. Sharing with UpNext requires a separate confirmation.",
+          "NSHealthUpdateUsageDescription": "UpNext Care does not write health records.",
+          "background": false
+        }
+      ],
+      "react-native-health-connect",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26
+          }
+        }
+      ]
+    ]
+  }
+}
