@@ -3,6 +3,7 @@ import {
   createEmailAccount,
   loginWithEmail,
   loginWithGoogle,
+  loginWithFacebook,
   sendVerification,
   sendReset,
   saveEnrollment,
@@ -243,6 +244,87 @@ document.getElementById('login-google').addEventListener('click', async event =>
     setBusy(button, false, '');
   }
 });
+
+
+const facebookCopy = {
+  en: { opening:'Opening Facebook…', email:'Facebook did not provide an email address. Use Google or email.', disabled:'Facebook sign-in is not available yet. Use Google or email.', collision:'This email already has an account. Sign in with the original method and link Facebook in your UpNext workspace.', verification:'Check your email to verify your address, then return and try Facebook again.', enrollment:'Complete the eligibility check and registration before signing in.', name:'Enter your full name.', unavailable:'Facebook sign-in was not completed. Try again or use Google or email.', popup:'The sign-in window was blocked or closed. Open this page in your browser and allow pop-ups.' },
+  pt: { opening:'Abrindo o Facebook…', email:'O Facebook não forneceu um e-mail. Use Google ou e-mail.', disabled:'O acesso com Facebook ainda não está disponível. Use Google ou e-mail.', collision:'Este e-mail já tem uma conta. Entre com o método original e vincule o Facebook na sua área UpNext.', verification:'Confirme seu endereço de e-mail e depois volte e tente entrar com Facebook novamente.', enrollment:'Conclua a pré-qualificação e o cadastro antes de entrar.', name:'Informe seu nome completo.', unavailable:'Não foi possível entrar com Facebook. Tente novamente ou use Google ou e-mail.', popup:'A janela de acesso foi bloqueada ou fechada. Abra esta página no navegador e permita pop-ups.' },
+  es: { opening:'Abriendo Facebook…', email:'Facebook no proporcionó un correo electrónico. Usa Google o correo electrónico.', disabled:'El acceso con Facebook aún no está disponible. Usa Google o correo electrónico.', collision:'Este correo ya tiene una cuenta. Ingresa con el método original y vincula Facebook en tu espacio UpNext.', verification:'Confirma tu correo electrónico, vuelve e intenta ingresar con Facebook de nuevo.', enrollment:'Completa la verificación de elegibilidad y el registro antes de ingresar.', name:'Introduce tu nombre completo.', unavailable:'No se pudo iniciar sesión con Facebook. Inténtalo de nuevo o usa Google o correo electrónico.', popup:'La ventana de acceso se bloqueó o se cerró. Abre esta página en el navegador y permite ventanas emergentes.' }
+};
+function fbText(){return facebookCopy[window.DPPLanguage?.language||'en']||facebookCopy.en;}
+function fbError(error){
+  const key=({'upnext/facebook-email-required':'email','auth/operation-not-allowed':'disabled','auth/account-exists-with-different-credential':'collision','auth/credential-already-in-use':'collision','auth/popup-blocked':'popup','auth/popup-closed-by-user':'popup','auth/cancelled-popup-request':'popup'})[error?.code]||'unavailable';
+  return fbText()[key];
+}
+let facebookBusy=false;
+async function facebookAction(event,register){
+  const errorId=register?'q-error-1':'login-error';
+  if(facebookBusy || (register && (current!==1 || !lastScreen || !validateEnrollment(false))))return;
+  facebookBusy=true;
+  const button=event.currentTarget;
+  const controls=['register','register-google','register-facebook','login-google','login-facebook'].map(id=>document.getElementById(id)).filter(Boolean).concat([...document.querySelectorAll('#login-form button')]);
+  const states=controls.map(item=>item.disabled);
+  controls.forEach(item=>item.disabled=true);
+  message(errorId,'');
+  if(!register)message('login-success','');
+  const label=button.textContent;
+  button.textContent=fbText().opening;
+  let signedIn=false;
+  try{
+    const {user}=await loginWithFacebook();
+    signedIn=true;
+    if(!user.emailVerified){
+      await sendVerification(user);
+      await logout();
+      signedIn=false;
+      message(register?'q-error-1':'login-success',fbText().verification,true);
+      return;
+    }
+    await user.getIdToken(true);
+    const existing=await getProfile(user.uid);
+    if(existing?.status==='participante'){
+      location.href='dpp-area.html';
+      return;
+    }
+    if(!register){
+      await logout();
+      signedIn=false;
+      message(errorId,fbText().enrollment);
+      return;
+    }
+    const nameField=document.getElementById('q-name');
+    const emailField=document.getElementById('q-email');
+    if(!nameField.value.trim())nameField.value=user.displayName||'';
+    if(!emailField.value.trim())emailField.value=user.email;
+    if(!nameField.value.trim()){
+      await logout();
+      signedIn=false;
+      message(errorId,fbText().name);
+      nameField.focus();
+      return;
+    }
+    if(!emailField.validity.valid){
+      await logout();
+      signedIn=false;
+      message(errorId,fbText().email);
+      emailField.focus();
+      return;
+    }
+    const {profile,registration}=enrollmentData(user);
+    await saveEnrollment(user,profile,lastScreen,registration);
+    try{await window.UpNextForms?.mirrorEnrollment(lastScreen,registration);}catch{}
+    location.href='dpp-area.html';
+  }catch(error){
+    if(signedIn)await logout().catch(()=>{});
+    message(errorId,fbError(error));
+  }finally{
+    controls.forEach((item,index)=>item.disabled=states[index]);
+    button.textContent=label;
+    facebookBusy=false;
+  }
+}
+document.getElementById('register-facebook').addEventListener('click',event=>facebookAction(event,true));
+document.getElementById('login-facebook').addEventListener('click',event=>facebookAction(event,false));
 
 document.getElementById('forgot-password').addEventListener('click', async () => {
   message('login-error', '');

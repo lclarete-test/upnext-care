@@ -286,6 +286,7 @@
 <button class="text-button" type="button" data-back>← Voltar</button>
 <button class="button" type="submit" id="register">Criar acesso com e-mail</button>
 <button class="button google" type="button" id="register-google">Criar acesso com Google</button>
+<button class="button google" type="button" id="register-facebook">Criar acesso com Facebook</button>
 </div>
 </div>
 <div id="not-eligible-copy" hidden>
@@ -313,6 +314,7 @@
 <h2>Continuar o programa</h2>
 <p class="intro">Entre para ver seu módulo disponível, progresso e registros em qualquer dispositivo.</p>
 <button class="button google" type="button" id="login-google">Continuar com Google</button>
+<button class="button google" type="button" id="login-facebook">Continuar com Facebook</button>
 <div class="or">ou</div>
 <form id="login-form">
 <div class="field">
@@ -376,11 +378,11 @@ if(eligibilityHost&&eligibilityStaging){
 }
 </script>
 <script>if(!new URLSearchParams(location.search).has('lang')){const url=new URL(location.href);url.searchParams.set('lang','en');history.replaceState(null,'',url);}</script>
-<script src="dpp-language.js?v=20261023-a11y">
+<script src="dpp-language.js?v=facebook-login-1">
 </script>
 <script src="../upnext-forms.js?v=20261010-posthog">
 </script>
-<script type="module" src="dpp-participar.js?v=20261010-flow1">
+<script type="module" src="dpp-participar.js?v=facebook-login-1">
 </script>
 <script src="public-ux.js?v=20261010-flow1"></script><script src="../shared-public-nav.js?v=20261010-learn1"></script>
 </body>

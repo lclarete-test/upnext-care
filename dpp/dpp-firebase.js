@@ -8,6 +8,8 @@ import {
   signInWithEmailAndPassword,
   signInWithPopup,
   GoogleAuthProvider,
+  FacebookAuthProvider,
+  linkWithPopup,
   sendEmailVerification,
   sendPasswordResetEmail,
   updateProfile,
@@ -90,6 +92,34 @@ export function loginWithGoogle() {
   return signInWithPopup(auth, googleProvider);
 }
 
+// OAuth only. No Meta SDK, Pixel, health data or additional permissions.
+function facebookProvider() {
+  const provider = new FacebookAuthProvider();
+  provider.addScope('email');
+  return provider;
+}
+
+export async function loginWithFacebook() {
+  const credential = await signInWithPopup(auth, facebookProvider());
+  if (!credential.user.email) {
+    await signOut(auth);
+    const error = new Error('Facebook did not provide an email address.');
+    error.code = 'upnext/facebook-email-required';
+    throw error;
+  }
+  return credential;
+}
+
+// Link only to an already authenticated, verified account; never merge by email alone.
+export async function linkFacebookAccount(user) {
+  if (!user || auth.currentUser?.uid !== user.uid || !user.emailVerified) {
+    const error = new Error('Sign in and verify your email before linking Facebook.');
+    error.code = 'upnext/verified-account-required';
+    throw error;
+  }
+  return linkWithPopup(user, facebookProvider());
+}
+
 export function sendVerification(user) {
   const continueUrl = new URL('./?email_verificado=1#entrar', location.href).href;
   return sendEmailVerification(user, { url: continueUrl, handleCodeInApp: false });
@@ -170,6 +200,9 @@ export function authMessage(error) {
     'auth/wrong-password': 'E-mail ou senha incorretos.',
     'auth/popup-closed-by-user': 'A entrada com Google foi cancelada.',
     'auth/popup-blocked': 'O navegador bloqueou a janela do Google. Permita pop-ups e tente novamente.',
+    'auth/operation-not-allowed': 'Este método de acesso ainda não está disponível. Use Google ou e-mail.',
+    'auth/credential-already-in-use': 'Esta conta já está vinculada a outro usuário. Entre com o método original.',
+    'upnext/facebook-email-required': 'O Facebook não forneceu um e-mail. Use Google ou e-mail para entrar.',
     'auth/account-exists-with-different-credential': 'Este e-mail já usa outro método de entrada. Entre com o método usado anteriormente.',
     'auth/too-many-requests': 'Muitas tentativas seguidas. Aguarde alguns minutos e tente novamente.'
   };
