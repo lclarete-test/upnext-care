@@ -27,6 +27,7 @@ jobs:
         run: |
           node --input-type=module --check < coaches/coach.js
           node --input-type=module --check < coaches/join/join.js
+          node --input-type=module --check < coaches/auth-ui.mjs
           node --test firebase/tests/dpp-coach-model.test.mjs firebase/tests/dpp-coach-i18n.test.mjs
       - name: Install test dependencies
         working-directory: firebase
