@@ -1,3 +1,4 @@
+import {invitationCopy} from './i18n.mjs';
 export const MODES={in_person:'In-person',distance:'Distance learning (online live)',online:'Online (asynchronous / non-live)',combination:'Combination (hybrid)'};
 export const RECOGNITION={not_applied:'Not applied / exploring recognition',applying:'Preparing or submitted application',pending:'Pending recognition',preliminary:'Preliminary recognition',full:'Full recognition',full_plus:'Full Plus recognition',unknown:'Not sure'};
 export const LANGUAGES={en:'English',pt:'Portuguese',es:'Spanish',other:'Other'};
@@ -7,5 +8,5 @@ export const BILL_STATUS={not_started:'Not started',applying:'Application / nego
 export const emptySettings=()=>({profile:{coachName:'',role:'Lifestyle Coach',training:'',trainingDate:'',state:'',website:'',bio:''},modes:[],recognition:{},languages:['en'],curriculum:'PreventT2',billing:{funding:[],details:{},organizationNpi:'',notes:''},recruitment:{slug:'',summary:'',publicCoach:'',publishedSlug:''}});
 export const slugify=v=>String(v||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50).replace(/-+$/g,'');
 export const validSlug=v=>/^[a-z0-9](?:[a-z0-9-]{1,48}[a-z0-9])$/.test(v);
-export const emailDraft=(email,org,cohort,url)=>'mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent('Join '+org+' on UpNext Care')+'&body='+encodeURIComponent('Hello,\n\nYou are invited to join '+cohort+' through '+org+'.\n\nOpen your secure invitation: '+url+'\n\nSign in with the email address that received this invitation. The link expires in seven days.\n\nThank you,\n'+org);
-export const publicProfile=(settings,org)=>({orgId:org.id,name:org.name,summary:settings.recruitment.summary.trim(),coach:settings.recruitment.publicCoach.trim(),modes:settings.modes.slice(),languages:settings.languages.slice(),active:true});
+export const emailDraft=(email,org,cohort,url,lang='en')=>{const copy=invitationCopy(lang,org,cohort,url);return 'mailto:'+encodeURIComponent(email)+'?subject='+encodeURIComponent(copy.subject)+'&body='+encodeURIComponent(copy.body);};
+export const publicProfile=(settings,org)=>({orgId:org.id,name:org.name,summary:settings.recruitment.summary.trim(),...(settings.recruitment.summaries?{summaries:Object.fromEntries(['en','pt','es'].map(l=>[l,String(settings.recruitment.summaries[l]||'').trim()]))}:{}),coach:settings.recruitment.publicCoach.trim(),modes:settings.modes.slice(),languages:settings.languages.slice(),active:true});

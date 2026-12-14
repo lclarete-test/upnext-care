@@ -109,11 +109,12 @@ service cloud.firestore {
     match /dppPublicPages/{slug} {
       function validPage(d) {
         return slug.matches('^[a-z0-9][a-z0-9-]{1,48}[a-z0-9]$')
-          && d.keys().hasOnly(['orgId','name','summary','coach','modes','languages','active','updatedAt'])
+          && d.keys().hasOnly(['orgId','name','summary','summaries','coach','modes','languages','active','updatedAt'])
           && d.keys().hasAll(['orgId','name','summary','coach','modes','languages','active','updatedAt'])
           && d.orgId is string && ownsOrg(d.orgId)
           && d.name == get(/databases/$(database)/documents/careOrgs/$(d.orgId)).data.name
           && shortText(d.name,120) && shortText(d.summary,1000)
+          && (!('summaries' in d) || (d.summaries is map && d.summaries.keys().hasOnly(['en','pt','es']) && d.summaries.keys().hasAll(['en','pt','es']) && d.summaries.en is string && d.summaries.en.size() <= 1000 && d.summaries.pt is string && d.summaries.pt.size() <= 1000 && d.summaries.es is string && d.summaries.es.size() <= 1000))
           && d.coach is string && d.coach.size() <= 120
           && d.modes is list && d.modes.size() > 0 && d.modes.size() <= 4
           && d.modes.hasOnly(['in_person','distance','online','combination'])
