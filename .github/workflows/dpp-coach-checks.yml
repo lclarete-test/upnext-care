@@ -1,5 +1,11 @@
 name: DPP coach workspace checks
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'coaches/**'
+      - 'firebase/**'
+      - '.github/workflows/dpp-coach-checks.yml'
   pull_request:
     paths:
       - 'coaches/**'
