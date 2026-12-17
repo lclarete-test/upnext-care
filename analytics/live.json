@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-17T16:55:31.768Z",
+  "updated_at": "2026-12-17T20:52:15.078Z",
   "timezone": "America/New_York",
   "window": "Last 30 days plus today",
   "source": "PostHog aggregate endpoints",
   "privacy": "Aggregate counts only; no person-level fields.",
   "refresh_minutes": 15,
   "totals": {
-    "pageviews": 171,
+    "pageviews": 176,
     "daily_visitors": 54,
     "article_clicks": 1,
     "program_views": 2,
@@ -411,7 +411,7 @@
     },
     {
       "date": "2026-12-17",
-      "pageviews": 16,
+      "pageviews": 21,
       "daily_visitors": 3,
       "article_clicks": 0,
       "program_views": 1,
@@ -426,7 +426,7 @@
   "devices": [
     {
       "device": "Desktop",
-      "pageviews": 149,
+      "pageviews": 154,
       "daily": [
         {
           "date": "2026-11-17",
@@ -550,7 +550,7 @@
         },
         {
           "date": "2026-12-17",
-          "pageviews": 16
+          "pageviews": 21
         }
       ]
     },
