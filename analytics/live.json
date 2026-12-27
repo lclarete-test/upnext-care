@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-27T02:34:03.260Z",
+  "updated_at": "2026-12-27T09:25:48.791Z",
   "timezone": "America/New_York",
   "window": "Last 30 days plus today",
   "source": "PostHog aggregate endpoints",
   "privacy": "Aggregate counts only; no person-level fields.",
   "refresh_minutes": 15,
   "totals": {
-    "pageviews": 136,
-    "daily_visitors": 48,
+    "pageviews": 135,
+    "daily_visitors": 47,
     "article_clicks": 1,
     "program_views": 2,
     "signup_opens": 0,
@@ -19,19 +19,6 @@
     "lessons_completed": 0
   },
   "daily": [
-    {
-      "date": "2026-11-26",
-      "pageviews": 1,
-      "daily_visitors": 1,
-      "article_clicks": 0,
-      "program_views": 0,
-      "signup_opens": 0,
-      "accounts_created": 0,
-      "logins": 0,
-      "learning_sessions": 0,
-      "lessons_started": 0,
-      "lessons_completed": 0
-    },
     {
       "date": "2026-11-27",
       "pageviews": 0,
@@ -421,6 +408,19 @@
       "learning_sessions": 0,
       "lessons_started": 0,
       "lessons_completed": 0
+    },
+    {
+      "date": "2026-12-27",
+      "pageviews": 0,
+      "daily_visitors": 0,
+      "article_clicks": 0,
+      "program_views": 0,
+      "signup_opens": 0,
+      "accounts_created": 0,
+      "logins": 0,
+      "learning_sessions": 0,
+      "lessons_started": 0,
+      "lessons_completed": 0
     }
   ],
   "devices": [
@@ -428,10 +428,6 @@
       "device": "Desktop",
       "pageviews": 125,
       "daily": [
-        {
-          "date": "2026-11-26",
-          "pageviews": 0
-        },
         {
           "date": "2026-11-27",
           "pageviews": 0
@@ -551,17 +547,17 @@
         {
           "date": "2026-12-26",
           "pageviews": 0
+        },
+        {
+          "date": "2026-12-27",
+          "pageviews": 0
         }
       ]
     },
     {
       "device": "Mobile",
-      "pageviews": 11,
+      "pageviews": 10,
       "daily": [
-        {
-          "date": "2026-11-26",
-          "pageviews": 1
-        },
         {
           "date": "2026-11-27",
           "pageviews": 0
@@ -680,6 +676,10 @@
         },
         {
           "date": "2026-12-26",
+          "pageviews": 0
+        },
+        {
+          "date": "2026-12-27",
           "pageviews": 0
         }
       ]
