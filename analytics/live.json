@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2027-01-01T15:24:03.833Z",
+  "updated_at": "2027-01-01T21:44:59.401Z",
   "timezone": "America/New_York",
   "window": "Last 30 days plus today",
   "source": "PostHog aggregate endpoints",
